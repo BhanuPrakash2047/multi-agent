@@ -1,0 +1,236 @@
+Here is a **detailed, realistic HR document** you can directly use to **test your RAG pipeline**.
+It is intentionally written to include **policies, procedures, numbers, dates, roles, edge cases, and cross-references** so that retrieval quality is easy to evaluate.
+
+You can save this as **`hr_policy_manual.txt`** or **PDF**.
+
+---
+
+# Human Resources Policy & Procedures Manual
+
+**Organization:** Acme Technologies Pvt. Ltd.
+**Version:** 2.3
+**Last Updated:** 15 August 2024
+**Applicable From:** 1 September 2024
+
+---
+
+## 1. Introduction
+
+This Human Resources (HR) Policy & Procedures Manual defines the employment policies, benefits, code of conduct, and operational guidelines applicable to all employees of Acme Technologies Pvt. Ltd. The purpose of this document is to ensure transparency, compliance, and consistency in employee management practices across departments.
+
+This policy applies to:
+
+* Full-time employees
+* Part-time employees
+* Contractual employees (unless specified otherwise)
+* Interns (selected sections only)
+
+---
+
+## 2. Employment Categories
+
+### 2.1 Full-Time Employees
+
+Employees working **40 hours per week** on a permanent basis are classified as full-time employees. Full-time employees are eligible for:
+
+* Paid leave
+* Health insurance
+* Performance bonuses
+* Retirement benefits
+
+### 2.2 Part-Time Employees
+
+Employees working less than **30 hours per week** are classified as part-time employees. They are eligible for:
+
+* Pro-rated paid leave
+* Limited health benefits (after 12 months)
+
+### 2.3 Contractual Employees
+
+Contract employees are governed by the terms mentioned in their individual contracts and are not entitled to company-wide benefits unless explicitly stated.
+
+---
+
+## 3. Working Hours & Attendance
+
+### 3.1 Standard Working Hours
+
+* Monday to Friday: **9:30 AM – 6:30 PM**
+* Lunch Break: **1 hour (flexible between 12:30 PM – 2:00 PM)**
+
+### 3.2 Attendance Policy
+
+* Employees must log attendance using the company attendance portal.
+* Late arrival beyond **15 minutes** more than **3 times per month** may result in a warning.
+* Absence without prior approval for **2 consecutive working days** is treated as unauthorized leave.
+
+---
+
+## 4. Leave Policy
+
+### 4.1 Types of Leave
+
+| Leave Type        | Annual Entitlement |
+| ----------------- | ------------------ |
+| Casual Leave (CL) | 8 days             |
+| Sick Leave (SL)   | 10 days            |
+| Earned Leave (EL) | 15 days            |
+| Maternity Leave   | 26 weeks           |
+| Paternity Leave   | 10 days            |
+
+### 4.2 Leave Accumulation
+
+* Earned Leave can be accumulated up to **45 days**.
+* Casual Leave expires at the end of the calendar year.
+
+### 4.3 Leave Approval
+
+* Leave must be applied at least **2 days in advance**.
+* Emergency sick leave must be informed within **24 hours**.
+* Leave approval authority lies with the **Reporting Manager**.
+
+---
+
+## 5. Compensation & Payroll
+
+### 5.1 Salary Structure
+
+Salary consists of:
+
+* Basic Pay
+* House Rent Allowance (HRA)
+* Special Allowance
+* Performance Bonus (variable)
+
+### 5.2 Payroll Cycle
+
+* Salary is processed on the **28th of every month**.
+* Any discrepancies must be reported to HR within **5 working days**.
+
+---
+
+## 6. Performance Management
+
+### 6.1 Performance Review Cycle
+
+* Performance reviews are conducted **bi-annually** in **June** and **December**.
+* Ratings range from **1 (Unsatisfactory)** to **5 (Outstanding)**.
+
+### 6.2 Promotion Criteria
+
+* Minimum **18 months** in current role
+* Last performance rating must be **4 or above**
+* Recommendation from Reporting Manager and Department Head
+
+---
+
+## 7. Code of Conduct
+
+### 7.1 Professional Behavior
+
+Employees are expected to:
+
+* Maintain respectful communication
+* Avoid harassment or discrimination
+* Follow ethical business practices
+
+### 7.2 Confidentiality
+
+Employees must not disclose:
+
+* Client data
+* Financial records
+* Internal business strategies
+
+Violation of confidentiality may lead to **termination** and **legal action**.
+
+---
+
+## 8. Disciplinary Action
+
+### 8.1 Types of Violations
+
+* Repeated absenteeism
+* Misuse of company property
+* Data security breaches
+
+### 8.2 Disciplinary Process
+
+1. Verbal Warning
+2. Written Warning
+3. Suspension
+4. Termination
+
+Severity of action depends on the nature of misconduct.
+
+---
+
+## 9. Exit Policy
+
+### 9.1 Notice Period
+
+| Employee Type      | Notice Period |
+| ------------------ | ------------- |
+| Probation          | 15 days       |
+| Confirmed Employee | 60 days       |
+| Senior Management  | 90 days       |
+
+### 9.2 Exit Formalities
+
+* Handover of assets
+* Clearance from all departments
+* Final settlement within **30 days** of last working day
+
+---
+
+## 10. Amendments & Exceptions
+
+* The company reserves the right to amend policies at any time.
+* Any exception must be approved by the **HR Head** and **Managing Director**.
+
+---
+
+## 11. Contact Information
+
+For any clarifications regarding HR policies:
+
+* Email: [hr@acmetech.com](mailto:hr@acmetech.com)
+* HR Helpdesk: Ext. 204
+* Office Hours: **10:00 AM – 5:00 PM**
+
+---
+
+### End of Document
+
+---
+
+## ✅ Why this is PERFECT for RAG Testing
+
+This document allows you to test:
+
+* 🔍 **Factual retrieval**
+
+  * “How many casual leaves are allowed?”
+* 🧠 **Reasoning**
+
+  * “Can a part-time employee get maternity leave?”
+* 📅 **Temporal questions**
+
+  * “When is payroll processed?”
+* 🔐 **Role-based access**
+
+  * “Who can approve leave exceptions?”
+* 🧩 **Multi-hop queries**
+
+  * “What conditions are required for promotion and salary revision?”
+
+---
+
+If you want, next I can:
+
+* Generate **Finance / Payroll / IT Security** documents
+* Create **intentionally conflicting HR documents** (to test validator)
+* Generate **100+ QA pairs** to benchmark your RAG accuracy
+* Help you design **evaluation metrics for RAG**
+
+Just tell me 👍
