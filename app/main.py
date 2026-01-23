@@ -2,7 +2,7 @@
 from fastapi import FastAPI, Depends, HTTPException, status, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import timedelta
-from typing import List, Optional
+from typing import List, Optional, Union, Any
 from pydantic import BaseModel
 
 from app.config import settings
@@ -15,6 +15,7 @@ from app.agents.orchestrator import orchestrator
 from app.rag.document_processor import DocumentProcessor
 from app.rag.vector_store import vector_store
 from app.models.memory import get_memory
+from app.query.engine import QueryEngine
 
 app = FastAPI(title=settings.APP_NAME)
 
@@ -47,6 +48,9 @@ class UploadResponse(BaseModel):
 
 # Initialize document processor
 doc_processor = DocumentProcessor()
+
+# Initialize query engine
+query_engine = QueryEngine()
 
 # ========== Authentication Endpoints ==========
 
@@ -120,6 +124,51 @@ async def clear_chat_history(
     memory = get_memory(current_user.username)
     memory.clear()
     return {"message": "Chat history cleared"}
+
+# ========== Query Engine Endpoint ==========
+
+class QueryEngineResponse(BaseModel):
+    answer: str
+    confidence: Optional[float] = None
+    query_type: Optional[str] = None
+    sources: Optional[List[Any]] = None
+    metadata: Optional[dict] = None
+
+@app.post("/query/repo", response_model=QueryEngineResponse)
+async def query_repo(
+    request: QueryRequest,
+    current_user: User = Depends(get_current_active_user)
+):
+    """
+    Direct query endpoint - just pass the query, LLM determines everything
+    
+    The LLM automatically:
+    - Classifies query type (structural, dependency, semantic, etc.)
+    - Selects optimal retrieval strategies
+    - Processes and synthesizes answer
+    
+    No need to specify anything - just ask your question!
+    """
+    try:
+        result = query_engine.query(request.query)
+        
+        return QueryEngineResponse(
+            answer=result.get("answer", ""),
+            confidence=result.get("confidence", 0.0),
+            query_type=result.get("query_type", "unknown"),
+            sources=result.get("sources", []),
+            metadata={
+                "query": request.query,
+                "user": current_user.username,
+                "user_roles": current_user.roles
+            }
+        )
+    
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Error processing query: {str(e)}"
+        )
 
 # ========== Document Management Endpoints ==========
 

@@ -194,6 +194,7 @@ class KeywordRetriever:
     def find_function(self, func_name: str) -> List[str]:
         """
         Find files containing a function.
+        Uses fuzzy matching for better recall.
         
         Args:
             func_name: Function name to search
@@ -203,17 +204,44 @@ class KeywordRetriever:
         """
         func_lower = func_name.lower().strip()
         
-        # Direct match
+        # Direct exact match (case-insensitive)
         if func_lower in self.function_index:
             return self.function_index[func_lower]
         
-        # Partial match
+        # Fuzzy matching - check for partial matches with scoring
         matches = []
+        scored_matches = []
+        
         for key, paths in self.function_index.items():
-            if func_lower in key or key in func_lower:
-                matches.extend(paths)
+            # Calculate similarity score
+            if func_lower in key:  # func in key
+                score = len(func_lower) / len(key)  # Longer keys = lower score
+                scored_matches.append((score, paths, key))
+            elif key in func_lower:  # key in func (typo handling)
+                score = len(key) / len(func_lower)
+                scored_matches.append((score, paths, key))
+            elif self._string_similarity(func_lower, key) > 0.6:  # String similarity
+                similarity = self._string_similarity(func_lower, key)
+                scored_matches.append((similarity, paths, key))
+        
+        # Sort by score (highest first) and collect results
+        scored_matches.sort(key=lambda x: x[0], reverse=True)
+        for score, paths, key in scored_matches[:5]:  # Top 5 matches
+            logger.debug(f"  Function fuzzy match: '{func_lower}' ≈ '{key}' (score: {score:.2f})")
+            matches.extend(paths)
         
         return list(set(matches))
+    
+    def     _string_similarity(self, s1: str, s2: str) -> float:
+        """Calculate simple string similarity (Levenshtein-like)."""
+        # Simple character overlap similarity
+        len1, len2 = len(s1), len(s2)
+        if max(len1, len2) == 0:
+            return 1.0
+        
+        # Common characters
+        common = sum(1 for c in s1 if c in s2)
+        return common / max(len1, len2)
     
     def search_by_keyword(self, keyword: str) -> List[str]:
         """

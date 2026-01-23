@@ -24,7 +24,7 @@ class ContextBuilder:
     
     # Token budget allocation (approximate)
     TOKEN_BUDGET = {
-        "repo_summary": 600,
+        "repo_summary": 400,
         "folder_summaries": 1500,
         "file_summaries": 4000,
         "dependencies": 1000,
@@ -82,6 +82,7 @@ class ContextBuilder:
             keyword_results,
             query_classification.get("entities", [])
         )
+        logger.info(f"📂 File merge result: {len(file_matches)} files (sources: {[m.get('source') for m in file_matches[:5]]})")
         context["file_summaries"] = self._build_file_context(file_matches[:7])
         
         # 4. Add dependency context if relevant
@@ -186,6 +187,7 @@ class ContextBuilder:
         for match in file_matches:
             file_path = match.get("path", "")
             json_path = match.get("json_path", "")
+            source = match.get("source", "unknown")
             
             if not json_path and file_path:
                 # Try to construct json path
@@ -195,12 +197,16 @@ class ContextBuilder:
                 json_path = str(self.metadata_path / "files" / clean_name)
             
             if not json_path:
+                logger.debug(f"⚠️ No json_path for file: {file_path}")
                 continue
             
             try:
                 json_path_obj = Path(json_path)
                 if not json_path_obj.exists():
+                    logger.debug(f"⚠️ JSON file not found: {json_path_obj} (source: {source}, file_path: {file_path})")
                     continue
+                
+                logger.debug(f"✅ Loading file context: {file_path} from {json_path_obj}")
                     
                 with open(json_path_obj, 'r', encoding='utf-8') as f:
                     file_data = json.load(f)
@@ -248,6 +254,7 @@ class ContextBuilder:
                 section.append(f"**Summary:** {file_data.get('summary', '')}")
                 
                 sections.append("\n".join(section))
+                logger.info(f"  ✅ Added file context: {file_path}")
                 
             except Exception as e:
                 logger.warning(f"Error loading file {json_path}: {e}")
@@ -280,10 +287,24 @@ class ContextBuilder:
                 return item.get("path", "")
             return str(item) if item else ""
         
+        # Priority 0: MATCHED FUNCTIONS - Highest priority!
+        for func_item in keyword_results.get("functions", []):
+            if isinstance(func_item, dict):
+                func_path = func_item.get("path", "")
+                func_name = func_item.get("name", "")
+                if func_path and func_path not in seen:
+                    seen.add(func_path)
+                    merged.append({
+                        "path": func_path,
+                        "score": 0.99,
+                        "source": "function_match",
+                        "function": func_name
+                    })
+        
         # Priority 1: Direct entity matches from keyword search
         for entity in entities:
             entity_lower = entity.lower()
-            for key in ["files", "functions", "keywords"]:
+            for key in ["files", "keywords"]:
                 for item in keyword_results.get(key, []):
                     path = extract_path(item)
                     if path and path not in seen:
@@ -425,4 +446,18 @@ class ContextBuilder:
             parts.append("\n# Code Snippets")
             parts.append(context["code_snippets"])
         
-        return "\n\n".join(parts)
+        formatted_context = "\n\n".join(parts)
+        
+        logger.info(f"📄 Context Builder: Assembled context with {len(parts)} sections.")
+        logger.debug(f"DEBUG: Full context:{parts}")
+        
+        # Print entire context before sending to LLM
+        print("\n" + "="*80)
+        print("CONTEXT BEING SENT TO LLM")
+        print("="*80)
+        print(formatted_context)
+        print("="*80)
+        print(f"Total context length: {len(formatted_context)} characters / ~{len(formatted_context)//4} tokens")
+        print("="*80 + "\n")
+        
+        return formatted_context

@@ -149,9 +149,12 @@ class QueryEngine:
                 kw_matches = self.keyword_retriever.search_by_keyword(keyword)
                 keyword_results["keywords"].extend(kw_matches)
             
-            # Search using LLM-matched functions
+            # Search using LLM-matched functions - WITH BETTER DEBUG
+            logger.info(f"🔍 Searching for {len(matched_functions)} matched functions: {matched_functions}")
             for func in matched_functions:
                 func_files = self.keyword_retriever.find_function(func)
+                logger.info(f"  Function '{func}' found in: {func_files}")
+                
                 for f in func_files:
                     # Check if already in results (handle both string and dict formats)
                     existing_paths = []
@@ -163,6 +166,7 @@ class QueryEngine:
                     
                     if f not in existing_paths:
                         keyword_results["functions"].append({"name": func, "path": f})
+                        logger.info(f"    ✅ Added function result: {func} -> {f}")
             
             # Search using LLM-matched files
             for file in matched_files:

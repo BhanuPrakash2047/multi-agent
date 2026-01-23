@@ -25,10 +25,13 @@ class AnswerSynthesizer:
 Rules:
 1. Base your answer ONLY on the provided context
 2. Cite specific files when referencing code (e.g., "In `orchestrator.py`...")
-3. If information is not in the context, say "Based on the available information, I cannot determine..."
-4. Be precise and technical
-5. Structure complex answers with headers and bullet points
-6. For "how does X work" questions, explain the flow step by step"""
+3. If the user asks for a function/class with a typo, search context for similar names and provide that information
+4. When explaining functions, include their execution flow, parameters, and typical use cases
+5. If information is not in the context, say "Based on the available information, I cannot determine..."
+6. Be precise and technical
+7. Structure complex answers with headers and bullet points
+8. For "how does X work" questions, explain the flow step by step
+9. IMPORTANT: If a specific function name is requested, look for functions with similar names (accounting for typos/abbreviations)"""
 
     ANSWER_TEMPLATE = '''Based on the following codebase context, answer the user's question.
 
@@ -41,12 +44,11 @@ Rules:
 ## Codebase Context
 {context}
 
-## Instructions
-- Answer the question directly and precisely
-- Reference specific files, functions, or classes by name
-- If explaining a flow, use numbered steps
-- If comparing, use a clear structure
-- Keep the answer focused and relevant
+## Special Instructions for This Query
+- The context includes function execution flows with steps and latency information
+- If a function is mentioned in the "Function Details:" section, provide specific information about its execution flow
+- Look for functions with similar names to what the user asked for (handling typos)
+- Include the execution steps, whether it's async/sync, and typical latency when available
 
 ## Answer'''
 

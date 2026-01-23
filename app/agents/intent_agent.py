@@ -45,7 +45,7 @@ Available agents:
 1. rag_agent - Retrieves information from internal company documents (HR, Financial, Marketing, Research, Managers, Administration departments)
 2. web_search - Searches the internet for current information
 3. research_agent - Performs deep analysis, synthesis, and comparison of EXISTING information from multiple sources
-4. repo_agent - Accesses code repositories (not yet implemented)
+4. repo_agent - Accesses code repositories for code-related queries(not yet implemented but soon)
 
 NEVER route these to research_agent:
 - Queries asking for specific records/data: "Get names of...", "List employees with...", "Show me records..."
